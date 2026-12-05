@@ -1,41 +1,47 @@
 #pragma once
-#include<memory>
-#include<vector>
 
-#include"Cube.h"
+#include <memory>
+#include <vector>
+
+#include "Cube.h"
+
 class Game
 {
 private:
-	//複数のCubeを共有ポインタで管理する
-	std::vector<std::shared_ptr<Cube>> cubes;
+    // 複数のCubeを管理
+    std::vector<std::shared_ptr<Cube>> cubes;
 
-	int selectedIndex;
+    // 操作対象
+    int selectedIndex;
 
-	bool reveseDrawOrder;
+    // 描画順
+    bool reverseDrawOrder;
 
-	bool previousTKey;
+    // Zバッファの有効・無効
+    bool useZBuffer;
 
-	bool previousRKey;
+    // キーの状態
+    bool previousTKey;
+    bool previousRKey;
+    bool previousBKey;
 
-	float cameraY;
+    // カメラの高さ
+    float cameraY;
 
-	void Init();
+private:
+    void Init();
+    void Update();
+    void Draw();
 
-	void Update();
+    void UpdateInput();
+    void UpdateCamera();
 
-	void Draw();
+    void DrawObjects();
 
-	void UpdateInput();
+    void ResetObjects();
 
-	void UpdateCamera();
-
-	void DrawObjectes();
-
-	void DrawUI();
-
-	void RestObjectes();
 public:
-	Game();
-	void Run();
-};
+    Game();
 
+    void Run();
+};
